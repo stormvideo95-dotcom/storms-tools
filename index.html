@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storm's Tools</title>
+<meta name="claude:search" content="A launcher page for Storm's collection of handy tools. Each tool is a card with an auto screenshot thumbnail, a name, a category, a short description and an Open button. A search box and category chips filter the grid live. It looks like an app store / bookmark dashboard for personal tools built on Base44, Lovable, Google AI Studio and more.">
+<style>
+:root{
+  --bg:#0d0f14; --surface:#161a22; --surface2:#1d2230; --line:#262c3a;
+  --text:#e8ecf4; --muted:#9aa4b8; --accent:#ff7a2f; --accent2:#4f8cff;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:inherit;text-decoration:none}
+</style>
+</head>
+<body>
+
+<style>
+header.top{padding:28px 20px 10px;max-width:1280px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--accent),#ff4d6d);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+h1{font-size:26px;margin:0;letter-spacing:-.02em}
+.count{color:var(--muted);font-size:14px;margin-left:2px}
+.sub{color:var(--muted);font-size:14px;margin:6px 0 0 52px}
+.searchwrap{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 70%,transparent);padding:16px 20px 10px}
+.searchinner{max-width:1280px;margin:0 auto}
+#q{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:16px;outline:none}
+#q:focus{border-color:var(--accent2)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#1a1200;font-weight:600}
+</style>
+<header class="top">
+  <div class="brand"><div class="logo">🧰</div><h1>Storm's Tools <span class="count" id="count"></span></h1></div>
+  <div class="sub">Every handy tool in one place — search it, tap it, use it.</div>
+</header>
+<div class="searchwrap"><div class="searchinner">
+  <input id="q" type="search" placeholder="Search tools… (name, what it does, platform)" autocomplete="off">
+  <div class="chips" id="chips"></div>
+</div></div>
+
+<style>
+.grid{max-width:1280px;margin:0 auto;padding:14px 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .12s ease,border-color .12s ease}
+.card:hover{transform:translateY(-3px);border-color:#394357}
+.thumb{position:relative;aspect-ratio:16/10;background:var(--surface2);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;color:#fff;letter-spacing:-.03em}
+.nolink{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.55);color:#cfd6e4;font-size:11px;padding:3px 8px;border-radius:8px}
+.body{padding:13px 14px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.cardtop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.name{font-weight:650;font-size:15px;letter-spacing:-.01em}
+.cat{flex:none;font-size:11px;color:var(--accent);background:rgba(255,122,47,.12);padding:3px 8px;border-radius:7px;white-space:nowrap}
+.desc{color:var(--muted);font-size:13px;flex:1}
+.plat{font-size:12px;color:#6f7a90}
+.open{margin-top:4px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border-radius:10px;background:var(--accent2);color:#fff;font-size:13px;font-weight:600}
+.open.dim{background:var(--surface2);color:var(--muted);cursor:default}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0}
+footer{max-width:1280px;margin:0 auto;padding:0 20px 50px;color:#5b6479;font-size:12px}
+</style>
+<main class="grid" id="grid"></main>
+<footer>Built by Storm · thumbnails are auto-generated screenshots and may take a moment to load the first time.</footer>
+
+<script>
+const TOOLS = [
+ {n:"STORMGPT",c:"AI chat",g:"AI",d:"ChatGPT-style AI chat.",u:"https://gptstorm.base44.app",p:"Base44"},
+ {n:"Insightful AI Assistant",c:"AI chat",g:"AI",d:"AI assistant / chat.",u:"https://ai102.lovable.app",p:"Lovable"},
+ {n:"Groq Chat",c:"AI chat",g:"AI",d:"Local AI chat with Groq models and a live model switcher.",u:"",p:"Local (PC)"},
+ {n:"Nova – Real-Time AI Buddy",c:"AI assistant",g:"AI",d:"Real-time AI companion that uses your camera and mic.",u:"https://aistudio.google.com/apps/6195bef5-510f-43ff-b2d6-9a4461f4db03",p:"Google AI Studio"},
+ {n:"Fox Assistant",c:"AI assistant",g:"AI",d:'Voice AI with the wake word "Hey Fox".',u:"https://aistudio.google.com/apps/58fdf9ce-2080-498d-9069-1817a86d6588",p:"Google AI Studio"},
+ {n:"Gemini Call Assistant",c:"AI assistant",g:"AI",d:"Real-time AI voice assistant, phone-call style.",u:"",p:"Google AI Studio"},
+ {n:"Pi Gemini Voice",c:"AI assistant",g:"AI",d:"Voice assistant optimized for Raspberry Pi.",u:"",p:"Google AI Studio"},
+ {n:"StappenPlan AI",c:"AI tool",g:"AI",d:"Makes step-by-step plans from a goal.",u:"https://stormplant.base44.app",p:"Base44"},
+ {n:"IdeaForge",c:"AI tool",g:"AI",d:"App-idea manager with an AI that fleshes ideas out.",u:"https://rebel-spark-build-launch.base44.app",p:"Base44"},
+ {n:"Prompt Architect",c:"AI tool",g:"AI",d:"Turn rough ideas into strong AI prompts.",u:"https://aistudio.google.com/apps/0097dfbb-82ae-49dd-b9bb-4abced674431",p:"Google AI Studio"},
+ {n:"Easy",c:"AI tool",g:"AI",d:"Canvas that understands screenshots, code and YouTube with AI.",u:"https://aistudio.google.com/u/1/apps/f764bd0a-91e4-4c90-ac93-37d172ff1b52",p:"Google AI Studio"},
+ {n:"ITMAN",c:"AI images",g:"AI",d:"AI image generator with a style picker and gallery.",u:"https://itman.lovable.app",p:"Lovable"},
+ {n:"AI Art Companion",c:"AI photo",g:"AI",d:"Tells you what a building or object was used for, from a photo.",u:"https://omaa.lovable.app",p:"Lovable"},
+ {n:"PhotoOrganizer AI",c:"Photo",g:"Photo & Design",d:"Sort photos by date & location with AI.",u:"https://aistudio.google.com/apps/71c76edc-f520-44c1-ac4f-5800c5c7ca6d",p:"Google AI Studio"},
+ {n:"LensPick AI",c:"Photo",g:"Photo & Design",d:"AI picks the best photos from a batch.",u:"",p:"Google AI Studio"},
+ {n:"Auto Crop Studio",c:"Photo",g:"Photo & Design",d:"Auto photo cropper.",u:"https://pictrim.lovable.app",p:"Lovable"},
+ {n:"Whiteboard Mockup & 3D Canvas",c:"Design",g:"Photo & Design",d:"Whiteboard with background remover and phone mockups.",u:"https://aistudio.google.com/apps/a37a83d3-98d5-4c6f-91f5-daf5e4ae6139",p:"Google AI Studio"},
+ {n:"3D Design Studio",c:"Design",g:"Photo & Design",d:"3D modeling & design playground.",u:"https://aistudio.google.com/u/1/apps/83c22011-a856-4c3f-abbb-c0ea366a06b1",p:"Google AI Studio"},
+ {n:"PDF Canvas Studio",c:"Files",g:"Files",d:"PDF maker / editor.",u:"https://st-pdfmaker.lovable.app",p:"Lovable"},
+ {n:"Cloud Safe Haven (ROX MIX)",c:"Files",g:"Files",d:"Personal file store — upload, view and manage files.",u:"https://roxmix.lovable.app",p:"Lovable"},
+ {n:"StormDrop",c:"Files",g:"Files",d:"Mac menu-bar — drop files and they land on your phone.",u:"",p:"Mac app"},
+ {n:"StormShare",c:"Files",g:"Files",d:"Share files between your Windows PCs on the network.",u:"",p:"Windows app"},
+ {n:"ScanBite",c:"Scanner",g:"Scan & Network",d:"Food barcode scanner → health score.",u:"",p:"Android"},
+ {n:"ByteScan",c:"Scanner",g:"Scan & Network",d:"Find & control nearby Wi-Fi / LAN / smart-TV devices.",u:"https://aistudio.google.com/apps/c5e03ec3-16b8-47fd-83de-c0e792ca0b8f",p:"Google AI Studio"},
+ {n:"MeshOrb",c:"Scanner",g:"Scan & Network",d:"Offline AR 3D object scanner.",u:"https://aistudio.google.com/apps/13999258-fd85-45ae-9e1a-94b9aa808d11",p:"Google AI Studio"},
+ {n:"GhostNode WiFi Analyzer",c:"Network",g:"Scan & Network",d:"Portable ESP32 WiFi analyzer (OLED, D-pad).",u:"https://aistudio.google.com/apps/cc4e23f3-9ccb-48cb-af95-e39eb5888256",p:"Google AI Studio"},
+ {n:"VoltCheck",c:"Diagnostics",g:"Scan & Network",d:"Floor-plan electrical test & room device diagnostics.",u:"https://aistudio.google.com/apps/e8401a5c-b926-4027-bace-a00b8ebb92a3",p:"Google AI Studio"},
+ {n:"Crossword Solver AI",c:"Solver",g:"Productivity",d:"AI crossword solver — finds words from hints and patterns.",u:"",p:"Google AI Studio"},
+ {n:"NFC Pomodoro Buddy",c:"Timer",g:"Productivity",d:"Pomodoro timer you start/pause by tapping an NFC tag.",u:"https://nfc-pomodoro-buddy.lovable.app",p:"Lovable"},
+ {n:"Routine Timer",c:"Timer",g:"Productivity",d:"Routine timer with badges and saved records.",u:"https://routine-timer-f14f797d.base44.app",p:"Base44"},
+ {n:"TimeCat",c:"Timer",g:"Productivity",d:"Timers, stopwatch and timed-step routines.",u:"",p:"App"},
+ {n:"SimpelTeller",c:"Counter",g:"Productivity",d:"Simple counter / tally.",u:"https://teller102.lovable.app",p:"Lovable"},
+ {n:"FotoTaken",c:"To-do",g:"Productivity",d:"Photo-proof to-do — AI checks the task is really done.",u:"https://photo-proof-todo.lovable.app",p:"Lovable"},
+ {n:"Idea Notes",c:"Notes",g:"Productivity",d:"Home-screen widget for your idea notes.",u:"",p:"Android widget"},
+ {n:"TimeGuard",c:"Focus",g:"Productivity",d:"Voice-controlled social-media limiter.",u:"",p:"Android + Mac"},
+ {n:"AutoChat Scheduler",c:"Automation",g:"Productivity",d:"Schedule chat messages and auto holiday replies.",u:"https://aistudio.google.com/apps/7dac7351-1087-4c29-9faf-cf2ac0fa6664",p:"Google AI Studio"},
+ {n:"Belgium Football Home Trigger",c:"Automation",g:"Productivity",d:"Trigger Google Home / Home Assistant on Belgium matches.",u:"https://aistudio.google.com/apps/adcfa98f-26e3-408f-af78-5d8568687be3",p:"Google AI Studio"},
+ {n:"Chronos Digest",c:"Email",g:"Productivity",d:"Gmail daily digest — summarise & categorise your mail.",u:"https://chronos-misty-daily-flow.base44.app",p:"Base44"},
+ {n:"Daily Briefing",c:"Email",g:"Productivity",d:"Daily mail briefing with a home-screen widget.",u:"",p:"Android + web"},
+ {n:"Free Typing Space",c:"Writing",g:"Writing",d:"Distraction-free writing pad, export to PDF/Word.",u:"https://spellintyp.lovable.app",p:"Lovable"},
+ {n:"Type & Trust",c:"Writing",g:"Writing",d:"Font writer.",u:"https://typen-safe-speak.lovable.app",p:"Lovable"},
+ {n:"Pixel Perfect",c:"Journal",g:"Writing",d:"Diary / journal (Dagboek).",u:"https://perfect-not-need.lovable.app",p:"Lovable"},
+ {n:"WardrobeAI",c:"Organize",g:"Organize & Track",d:"Clothing inventory with an AI background remover.",u:"https://smartclosed.base44.app",p:"Base44"},
+ {n:"Kast Organizer",c:"Organize",g:"Organize & Track",d:"3D cabinet / inventory organizer for screws, nails, washers…",u:"https://aistudio.google.com/apps/d7b09423-305f-4f52-a20e-3d5e309e3feb",p:"Google AI Studio"},
+ {n:"Media List Creator",c:"Organize",g:"Organize & Track",d:"Library for music and films.",u:"https://play-list-builder.lovable.app",p:"Lovable"},
+ {n:"Linkly",c:"Links",g:"Organize & Track",d:"Boards of your saved sites.",u:"",p:"Web"},
+ {n:"LinkFox (FoxLink)",c:"Links",g:"Organize & Track",d:"Link-in-bio hub (Linktree-style).",u:"https://stormlink.base44.app",p:"Base44"},
+ {n:"Hoofdzaak",c:"Health",g:"Organize & Track",d:"Migraine tracker.",u:"https://hoofdzaak.vercel.app",p:"Vercel"},
+ {n:"Lumina Health",c:"Health",g:"Organize & Track",d:"Wellness tracker (cycle, mood, sleep, energy).",u:"",p:"Google AI Studio"},
+ {n:"StepTrack",c:"Fitness",g:"Organize & Track",d:"Step & fitness tracker with AI insights.",u:"",p:"Google AI Studio"},
+ {n:"Sun Cream 3D",c:"Health",g:"Organize & Track",d:"Real-time UV index with sun-cream advice.",u:"https://aistudio.google.com/u/1/apps/08e7a81c-7a44-45bc-9c5e-13dde2b5508a",p:"Google AI Studio"},
+ {n:"MoneySwap",c:"Finance",g:"Organize & Track",d:"Calculator + currency converter.",u:"https://play.google.com/store/apps/details?id=com.moneyswap.storm.be",p:"Android"},
+ {n:"StormQR",c:"QR",g:"Dev & Utilities",d:"QR code maker.",u:"",p:"Mac app"},
+ {n:"Widget Crafter",c:"Customize",g:"Dev & Utilities",d:"Home-screen widget designer.",u:"https://aistudio.google.com/apps/9f1500f9-8bf9-46de-b64c-3d827f73a3a8",p:"Google AI Studio"},
+ {n:"StormPad",c:"Input",g:"Dev & Utilities",d:"Map a game controller to keyboard keys.",u:"",p:"Mac app"},
+ {n:"StormSleep",c:"Mac",g:"Dev & Utilities",d:"Keep the Mac awake, then sleep on a timer.",u:"",p:"Mac app"},
+ {n:"Tap to Pauze",c:"Mac",g:"Dev & Utilities",d:"Tap the screen to pause/resume YouTube.",u:"",p:"Mac app"},
+ {n:"Lagbot",c:"Device tool",g:"Dev & Utilities",d:"Device updater, maintenance console and apps hub.",u:"https://aistudio.google.com/apps/758c80d5-3e79-43f6-a774-d2bcfcf91e66",p:"Google AI Studio"},
+ {n:"OpenBridge",c:"Dev",g:"Dev & Utilities",d:"Build a Chrome extension (open-source VPN/proxy).",u:"https://aistudio.google.com/apps/add06b48-a3ca-4976-9aa3-b0f43d9bde21",p:"Google AI Studio"},
+ {n:"AI Website Builder",c:"Dev",g:"Dev & Utilities",d:"Generate complete single-file websites with AI.",u:"",p:"Google AI Studio"},
+ {n:"Soundboard Studio",c:"Audio",g:"Media & Fun",d:"Soundboard — tap buttons to play sounds.",u:"https://sound-button-magic.lovable.app",p:"Lovable"},
+ {n:"Music AI (Stormify)",c:"Music",g:"Media & Fun",d:"Music app that continues playlists with songs you'll like.",u:"",p:"Android + Pi"},
+ {n:"KassiersApp",c:"Shop",g:"Media & Fun",d:"Shop / cashier with scan, pricing and checkout.",u:"https://kassiers-app-8ce0bd76.base44.app",p:"Base44"},
+ {n:"KijkVrij",c:"TV",g:"Media & Fun",d:"Belgian live TV with a 7-day guide.",u:"https://aistudio.google.com/u/1/apps/49000bef-490a-412f-9144-835e47efddbd",p:"Google AI Studio"},
+ {n:"FIFA Live Score Tracker",c:"Sports",g:"Media & Fun",d:"Live football scores & win percentages.",u:"https://aistudio.google.com/apps/1d241845-bf3e-457a-8458-e1b9a824c356",p:"Google AI Studio"},
+ {n:"ThaiTrip Offline Companion",c:"Travel",g:"Travel & Learn",d:"Offline Thailand trip planner (itinerary, tickets, transit).",u:"https://aistudio.google.com/u/1/apps/6a8ea6a4-b434-43aa-8096-9b52dac05cb3",p:"Google AI Studio"},
+ {n:"CityLens AR",c:"Travel",g:"Travel & Learn",d:"Landmark history with AR recognition.",u:"",p:"Google AI Studio"},
+ {n:"Zaaltekst",c:"Translate",g:"Travel & Learn",d:"Photograph a museum label → clear Dutch translation.",u:"https://aistudio.google.com/apps/e51dda88-8a36-4b7a-8f3b-4c0dca38cf30",p:"Google AI Studio"},
+ {n:"SurpriseCam",c:"Print",g:"Travel & Learn",d:"Print camera photos to a PT-210 thermal printer.",u:"",p:"Android"},
+ {n:"Sprung",c:"Learning",g:"Travel & Learn",d:"Your own German-learning app.",u:"",p:"Android"},
+ {n:"Flashcard Master",c:"Learning",g:"Travel & Learn",d:"Dutch → French flashcards with progress tracking.",u:"https://aistudio.google.com/apps/b4501767-594e-436e-9f31-b03579167493",p:"Google AI Studio"},
+ {n:"Storm Study",c:"Learning",g:"Travel & Learn",d:"Study any subject (typ-race, flashcards, photo mode).",u:"",p:"Vercel"},
+ {n:"Nazeg Studio",c:"Creative",g:"Travel & Learn",d:"Dub / clicked-over practice — export a vertical video.",u:"",p:"Web"},
+ {n:"YouTube AI Studio",c:"Creator",g:"Travel & Learn",d:"Idea, thumbnail and analytics studio for YouTube.",u:"",p:"Google AI Studio"},
+ {n:"Maaltijd Randomizer",c:"Food",g:"Media & Fun",d:"Random meal picker with a weekplanner.",u:"https://liesbetjelle.lovable.app",p:"Lovable"}
+];
+
+const GROUPS = ["All","AI","Photo & Design","Files","Scan & Network","Productivity","Writing","Organize & Track","Media & Fun","Dev & Utilities","Travel & Learn"];
+const PALETTE = ["#ff7a2f","#4f8cff","#2fbf71","#b06bff","#ff4d6d","#19b3c6","#f2b705","#7c86ff","#ff8a5c","#49c17a"];
+function colorFor(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return PALETTE[h%PALETTE.length];}
+function shot(u){return "https://s.wordpress.com/mshots/v1/"+encodeURIComponent(u)+"?w=600&h=360";}
+
+let active="All", query="";
+const grid=document.getElementById('grid');
+const chips=document.getElementById('chips');
+document.getElementById('count').textContent="("+TOOLS.length+")";
+
+GROUPS.forEach(g=>{
+  const b=document.createElement('button');
+  b.className="chip"+(g==="All"?" on":"");
+  b.textContent=g; b.onclick=()=>{active=g;[...chips.children].forEach(c=>c.classList.toggle('on',c.textContent===g));render();};
+  chips.appendChild(b);
+});
+
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{query=q.value.trim().toLowerCase();render();});
+
+function card(t){
+  const el=document.createElement(t.u?'a':'div');
+  el.className="card";
+  if(t.u){el.href=t.u;el.target="_blank";el.rel="noopener";}
+  const initial=t.n.replace(/[^A-Za-z0-9]/g,'').charAt(0).toUpperCase()||"?";
+  const col=colorFor(t.n);
+  const ph='<div class="ph" style="background:linear-gradient(135deg,'+col+',#0d0f14)">'+initial+'</div>';
+  let thumb;
+  if(t.u && t.u.indexOf('localhost')===-1){
+    thumb='<img loading="lazy" src="'+shot(t.u)+'" alt="" onerror="this.parentNode.innerHTML=\''+ph.replace(/'/g,"\\'")+'\'">';
+  }else{
+    thumb=ph+'<span class="nolink">no live link</span>';
+  }
+  el.innerHTML=
+    '<div class="thumb">'+thumb+'</div>'+
+    '<div class="body">'+
+      '<div class="cardtop"><span class="name">'+esc(t.n)+'</span><span class="cat">'+esc(t.c)+'</span></div>'+
+      '<div class="desc">'+esc(t.d)+'</div>'+
+      '<div class="plat">'+esc(t.p)+'</div>'+
+      (t.u?'<span class="open">Open ↗</span>':'<span class="open dim">No link yet</span>')+
+    '</div>';
+  return el;
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+function render(){
+  grid.innerHTML="";
+  const list=TOOLS.filter(t=>{
+    if(active!=="All" && t.g!==active) return false;
+    if(!query) return true;
+    return (t.n+" "+t.c+" "+t.d+" "+t.p+" "+t.g).toLowerCase().includes(query);
+  });
+  if(!list.length){grid.innerHTML='<div class="empty">No tools match your search.</div>';return;}
+  list.forEach(t=>grid.appendChild(card(t)));
+}
+render();
+</script>
+</body>
+</html>

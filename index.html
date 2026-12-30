@@ -4,68 +4,75 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Storm's Tools</title>
-<meta name="claude:search" content="A launcher page for Storm's collection of handy tools. Each tool is a card with an auto screenshot thumbnail, a name, a category, a short description and an Open button. A search box and category chips filter the grid live. It looks like an app store / bookmark dashboard for personal tools built on Base44, Lovable, Google AI Studio and more.">
+<meta name="claude:search" content="A bold brutalist launcher page for Storm's collection of handy tools, styled like STORMGPT — cream background, Bebas Neue type, thick black borders and hard offset shadows with cyan and red accents. Each tool is a card with a colored tile, a category, a short description and an OPEN button. A search box and category chips filter the grid live.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0d0f14; --surface:#161a22; --surface2:#1d2230; --line:#262c3a;
-  --text:#e8ecf4; --muted:#9aa4b8; --accent:#ff7a2f; --accent2:#4f8cff;
-  --radius:16px;
+  --cream:#f5f0db; --paper:#fbf8ee; --ink:#141414;
+  --cyan:#6ff0dd; --red:#ec4b3c; --yellow:#ffd23f; --purple:#b69bff; --blue:#7bd3f2;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+body{background:var(--cream);color:var(--ink);font-family:"Space Mono",ui-monospace,Menlo,Consolas,monospace;line-height:1.5;-webkit-font-smoothing:antialiased}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 a{color:inherit;text-decoration:none}
+.bn{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:.95}
 </style>
 </head>
 <body>
 
 <style>
-header.top{padding:28px 20px 10px;max-width:1280px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--accent),#ff4d6d);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
-h1{font-size:26px;margin:0;letter-spacing:-.02em}
-.count{color:var(--muted);font-size:14px;margin-left:2px}
-.sub{color:var(--muted);font-size:14px;margin:6px 0 0 52px}
-.searchwrap{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 70%,transparent);padding:16px 20px 10px}
-.searchinner{max-width:1280px;margin:0 auto}
-#q{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:16px;outline:none}
-#q:focus{border-color:var(--accent2)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 2px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px;cursor:pointer;white-space:nowrap}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#1a1200;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+header{padding:30px 0 6px;text-align:center}
+.tag{display:inline-block;background:var(--ink);color:#fff;font-size:13px;font-weight:700;letter-spacing:.15em;padding:7px 16px;border:3px solid var(--ink)}
+h1.bn{font-size:clamp(52px,11vw,104px);margin:14px 0 2px}
+.hl{display:inline-block;background:var(--red);color:#fff;padding:0 18px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.count{font-size:13px;color:#6b6456;margin-top:14px}
 </style>
-<header class="top">
-  <div class="brand"><div class="logo">🧰</div><h1>Storm's Tools <span class="count" id="count"></span></h1></div>
-  <div class="sub">Every handy tool in one place — search it, tap it, use it.</div>
-</header>
-<div class="searchwrap"><div class="searchinner">
-  <input id="q" type="search" placeholder="Search tools… (name, what it does, platform)" autocomplete="off">
+<header><div class="wrap">
+  <span class="tag">TOOLBOX</span>
+  <h1 class="bn">STORM'S <span class="hl">TOOLS</span></h1>
+  <div class="count" id="count"></div>
+</div></header>
+
+<style>
+.controls{position:sticky;top:0;z-index:9;background:var(--cream);padding:16px 0 8px}
+#q{width:100%;padding:15px 16px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);font-family:inherit;font-size:15px;font-weight:700;outline:none;box-shadow:5px 5px 0 var(--ink)}
+#q::placeholder{color:#8a8372;font-weight:400}
+#q:focus{box-shadow:5px 5px 0 var(--red)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font-family:"Bebas Neue",sans-serif;font-size:17px;letter-spacing:.04em;padding:6px 15px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--cyan)}
+</style>
+<div class="controls"><div class="wrap">
+  <input id="q" type="search" placeholder="SEARCH TOOLS — name, what it does, platform…" autocomplete="off">
   <div class="chips" id="chips"></div>
 </div></div>
 
 <style>
-.grid{max-width:1280px;margin:0 auto;padding:14px 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .12s ease,border-color .12s ease}
-.card:hover{transform:translateY(-3px);border-color:#394357}
-.thumb{position:relative;aspect-ratio:16/10;background:var(--surface2);overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;color:#fff;letter-spacing:-.03em}
-.nolink{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.55);color:#cfd6e4;font-size:11px;padding:3px 8px;border-radius:8px}
-.body{padding:13px 14px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
-.cardtop{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.name{font-weight:650;font-size:15px;letter-spacing:-.01em}
-.cat{flex:none;font-size:11px;color:var(--accent);background:rgba(255,122,47,.12);padding:3px 8px;border-radius:7px;white-space:nowrap}
-.desc{color:var(--muted);font-size:13px;flex:1}
-.plat{font-size:12px;color:#6f7a90}
-.open{margin-top:4px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border-radius:10px;background:var(--accent2);color:#fff;font-size:13px;font-weight:600}
-.open.dim{background:var(--surface2);color:var(--muted);cursor:default}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0}
-footer{max-width:1280px;margin:0 auto;padding:0 20px 50px;color:#5b6479;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;padding:12px 0 70px}
+.card{background:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column;transition:transform .1s ease,box-shadow .1s ease}
+.card:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--ink)}
+.tile{position:relative;height:118px;border-bottom:3px solid var(--ink);display:flex;align-items:flex-end;justify-content:space-between;padding:10px 12px;overflow:hidden}
+.tinit{font-family:"Bebas Neue",sans-serif;font-size:74px;line-height:.8}
+.tcat{font-size:11px;font-weight:700;letter-spacing:.1em;background:var(--ink);color:#fff;padding:4px 8px;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nolink{position:absolute;top:10px;right:10px;background:var(--ink);color:#fff;font-size:10px;font-weight:700;letter-spacing:.08em;padding:3px 7px}
+.body{padding:12px 13px 13px;display:flex;flex-direction:column;gap:7px;flex:1}
+.name.bn{font-size:26px}
+.desc{font-size:12.5px;color:#4b463c;flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px}
+.plat{font-size:11px;color:#8a8372;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.open{font-family:"Bebas Neue",sans-serif;font-size:17px;letter-spacing:.06em;background:var(--ink);color:#fff;padding:5px 13px;border:3px solid var(--ink)}
+.card:hover .open{background:var(--cyan);color:var(--ink)}
+.open.dim{background:transparent;color:#8a8372;border-color:#c9c2ad}
+.empty{grid-column:1/-1;text-align:center;color:#8a8372;padding:60px 0;font-family:"Bebas Neue",sans-serif;font-size:30px}
+footer{border-top:3px solid var(--ink);padding:18px 0 46px;text-align:center;color:#8a8372;font-size:12px}
 </style>
-<main class="grid" id="grid"></main>
-<footer>Built by Storm · thumbnails are auto-generated screenshots and may take a moment to load the first time.</footer>
+<main class="wrap"><div class="grid" id="grid"></div></main>
+<footer><div class="wrap">© 2026 STORM'S TOOLS — Built by Geesstorm</div></footer>
 
 <script>
 const TOOLS = [
@@ -146,62 +153,46 @@ const TOOLS = [
  {n:"Maaltijd Randomizer",c:"Food",g:"Media & Fun",d:"Random meal picker with a weekplanner.",u:"https://liesbetjelle.lovable.app",p:"Lovable"}
 ];
 
-const GROUPS = ["All","AI","Photo & Design","Files","Scan & Network","Productivity","Writing","Organize & Track","Media & Fun","Dev & Utilities","Travel & Learn"];
-const PALETTE = ["#ff7a2f","#4f8cff","#2fbf71","#b06bff","#ff4d6d","#19b3c6","#f2b705","#7c86ff","#ff8a5c","#49c17a"];
-function colorFor(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return PALETTE[h%PALETTE.length];}
-function shot(u){return "https://s.wordpress.com/mshots/v1/"+encodeURIComponent(u)+"?w=600&h=360";}
+const GROUPS=["All","AI","Photo & Design","Files","Scan & Network","Productivity","Writing","Organize & Track","Media & Fun","Dev & Utilities","Travel & Learn"];
+const TILES=[{b:"#6ff0dd",t:"#141414"},{b:"#ec4b3c",t:"#ffffff"},{b:"#141414",t:"#ffffff"},{b:"#ffd23f",t:"#141414"},{b:"#b69bff",t:"#141414"},{b:"#7bd3f2",t:"#141414"}];
+function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h;}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
 let active="All", query="";
 const grid=document.getElementById('grid');
 const chips=document.getElementById('chips');
-document.getElementById('count').textContent="("+TOOLS.length+")";
+document.getElementById('count').textContent=TOOLS.length+" TOOLS · SEARCH & TAP";
 
 GROUPS.forEach(g=>{
   const b=document.createElement('button');
   b.className="chip"+(g==="All"?" on":"");
-  b.textContent=g; b.onclick=()=>{active=g;[...chips.children].forEach(c=>c.classList.toggle('on',c.textContent===g));render();};
+  b.textContent=g;
+  b.onclick=()=>{active=g;[...chips.children].forEach(c=>c.classList.toggle('on',c.textContent===g));render();};
   chips.appendChild(b);
 });
-
 const q=document.getElementById('q');
 q.addEventListener('input',()=>{query=q.value.trim().toLowerCase();render();});
 
-function makePh(t){
-  const d=document.createElement('div');
-  d.className='ph';
-  d.style.background='linear-gradient(135deg,'+colorFor(t.n)+',#0d0f14)';
-  d.textContent=(t.n.replace(/[^A-Za-z0-9]/g,'').charAt(0)||'?').toUpperCase();
-  return d;
-}
 function card(t){
   const el=document.createElement(t.u?'a':'div');
   el.className="card";
   if(t.u){el.href=t.u;el.target="_blank";el.rel="noopener";}
-  const thumb=document.createElement('div');
-  thumb.className='thumb';
-  if(t.u && t.u.indexOf('localhost')===-1){
-    const img=document.createElement('img');
-    img.loading='lazy'; img.alt='';
-    img.onerror=function(){ thumb.innerHTML=''; thumb.appendChild(makePh(t)); };
-    img.src=shot(t.u);
-    thumb.appendChild(img);
-  }else{
-    thumb.appendChild(makePh(t));
-    if(!t.u){const s=document.createElement('span');s.className='nolink';s.textContent='no live link';thumb.appendChild(s);}
-  }
-  const body=document.createElement('div');
-  body.className='body';
-  body.innerHTML=
-    '<div class="cardtop"><span class="name">'+esc(t.n)+'</span><span class="cat">'+esc(t.c)+'</span></div>'+
-    '<div class="desc">'+esc(t.d)+'</div>'+
-    '<div class="plat">'+esc(t.p)+'</div>'+
-    (t.u?'<span class="open">Open ↗</span>':'<span class="open dim">No link yet</span>');
-  el.appendChild(thumb);
-  el.appendChild(body);
+  const col=TILES[hash(t.n)%TILES.length];
+  const initial=(t.n.replace(/[^A-Za-z0-9]/g,'').charAt(0)||'?').toUpperCase();
+  el.innerHTML=
+    '<div class="tile" style="background:'+col.b+';color:'+col.t+'">'+
+      '<span class="tcat">'+esc(t.c)+'</span>'+
+      '<span class="tinit bn">'+initial+'</span>'+
+      (t.u?'':'<span class="nolink">NO LINK</span>')+
+    '</div>'+
+    '<div class="body">'+
+      '<div class="name bn">'+esc(t.n)+'</div>'+
+      '<div class="desc">'+esc(t.d)+'</div>'+
+      '<div class="row"><span class="plat">'+esc(t.p)+'</span>'+
+      (t.u?'<span class="open">OPEN →</span>':'<span class="open dim">SOON</span>')+'</div>'+
+    '</div>';
   return el;
 }
-function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-
 function render(){
   grid.innerHTML="";
   const list=TOOLS.filter(t=>{
@@ -209,7 +200,7 @@ function render(){
     if(!query) return true;
     return (t.n+" "+t.c+" "+t.d+" "+t.p+" "+t.g).toLowerCase().includes(query);
   });
-  if(!list.length){grid.innerHTML='<div class="empty">No tools match your search.</div>';return;}
+  if(!list.length){grid.innerHTML='<div class="empty">NO TOOLS MATCH</div>';return;}
   list.forEach(t=>grid.appendChild(card(t)));
 }
 render();

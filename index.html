@@ -199,10 +199,35 @@ const TOOLS = [
  {n:"Storm Study",c:"Learning",g:"Travel & Learn",d:"Study any subject (typ-race, flashcards, photo mode).",u:"",p:"Vercel"},
  {n:"Nazeg Studio",c:"Creative",g:"Travel & Learn",d:"Dub / clicked-over practice — export a vertical video.",u:"",p:"Web"},
  {n:"YouTube AI Studio",c:"Creator",g:"Travel & Learn",d:"Idea, thumbnail and analytics studio for YouTube.",u:"",p:"Google AI Studio"},
- {n:"Maaltijd Randomizer",c:"Food",g:"Media & Fun",d:"Random meal picker with a weekplanner.",u:"https://liesbetjelle.lovable.app",p:"Lovable"}
+ {n:"Maaltijd Randomizer",c:"Food",g:"Media & Fun",d:"Random meal picker with a weekplanner.",u:"https://liesbetjelle.lovable.app",p:"Lovable"},
+ {n:"creator-whiteboard",c:"Repo",g:"GitHub Repos",d:"Source of the Creator Whiteboard app (AI Studio export).",u:"https://github.com/stormvideo95-dotcom/creator-whiteboard",p:"GitHub · Private"},
+ {n:"kast-organizer",c:"Repo",g:"GitHub Repos",d:"Source of the Kast Organizer app (Android/Gradle, AI Studio export).",u:"https://github.com/stormvideo95-dotcom/kast-organizer",p:"GitHub · Private"},
+ {n:"Flashcard-Master",c:"Repo",g:"GitHub Repos",d:"Source of the Flashcard Master app (AI Studio export).",u:"https://github.com/stormvideo95-dotcom/Flashcard-Master",p:"GitHub · Private"},
+ {n:"storms-tools",c:"Repo",g:"GitHub Repos",d:"Source of this launcher site.",u:"https://github.com/stormvideo95-dotcom/storms-tools",p:"GitHub · Public"},
+ {n:"music.ai",c:"Repo",g:"GitHub Repos",d:"Source of the Music AI project.",u:"https://github.com/stormvideo95-dotcom/music.ai",p:"GitHub · Public"},
+ {n:"surprisecam",c:"Repo",g:"GitHub Repos",d:"Source of the SurpriseCam thermal-printer camera app.",u:"https://github.com/stormvideo95-dotcom/surprisecam",p:"GitHub · Private"},
+ {n:"stormpad",c:"Repo",g:"GitHub Repos",d:"Source of StormPad (controller → keyboard mapper).",u:"https://github.com/stormvideo95-dotcom/stormpad",p:"GitHub · Public"},
+ {n:"stormscan",c:"Repo",g:"GitHub Repos",d:"StormScan source.",u:"https://github.com/stormvideo95-dotcom/stormscan",p:"GitHub · Private"},
+ {n:"Screen_Time_meow",c:"Repo",g:"GitHub Repos",d:"Screen-time guard source.",u:"https://github.com/stormvideo95-dotcom/Screen_Time_meow",p:"GitHub · Private"},
+ {n:"paws-for-play",c:"Repo",g:"GitHub Repos",d:"Paws for Play source.",u:"https://github.com/stormvideo95-dotcom/paws-for-play",p:"GitHub · Private"},
+ {n:"stormstation-pi",c:"Repo",g:"GitHub Repos",d:"StormStation (Pi) source.",u:"https://github.com/stormvideo95-dotcom/stormstation-pi",p:"GitHub · Private"},
+ {n:"christmasbot-data",c:"Repo",g:"GitHub Repos",d:"Christmas BOT data.",u:"https://github.com/stormvideo95-dotcom/christmasbot-data",p:"GitHub · Public"},
+ {n:"RUBIKS_LEARNING_SOLVER",c:"Repo",g:"GitHub Repos",d:"Rubik's learning & solver (StormCube) source.",u:"https://github.com/stormvideo95-dotcom/RUBIKS_LEARNING_SOLVER",p:"GitHub · Public"},
+ {n:"mister-flash",c:"Repo",g:"GitHub Repos",d:"Mister Flash source.",u:"https://github.com/stormvideo95-dotcom/mister-flash",p:"GitHub · Public"},
+ {n:"ai-mail-agent",c:"Repo",g:"GitHub Repos",d:"AI mail agent source.",u:"https://github.com/stormvideo95-dotcom/ai-mail-agent",p:"GitHub · Private"},
+ {n:"menomate-web",c:"Repo",g:"GitHub Repos",d:"MenoMate web source.",u:"https://github.com/stormvideo95-dotcom/menomate-web",p:"GitHub · Private"},
+ {n:"jarvis_2.0",c:"Repo",g:"GitHub Repos",d:"Jarvis 2.0 source.",u:"https://github.com/stormvideo95-dotcom/jarvis_2.0",p:"GitHub · Public"},
+ {n:"stormcar",c:"Repo",g:"GitHub Repos",d:"StormCar (RC car) source.",u:"https://github.com/stormvideo95-dotcom/stormcar",p:"GitHub · Public"},
+ {n:"no_phone",c:"Repo",g:"GitHub Repos",d:"No Phone (lock box) source.",u:"https://github.com/stormvideo95-dotcom/no_phone",p:"GitHub · Public"},
+ {n:"pixel_cam",c:"Repo",g:"GitHub Repos",d:"Pixel Cam source.",u:"https://github.com/stormvideo95-dotcom/pixel_cam",p:"GitHub · Private"},
+ {n:"ESP32-YT",c:"Repo",g:"GitHub Repos",d:"ESP32-YT source.",u:"https://github.com/stormvideo95-dotcom/ESP32-YT",p:"GitHub · Private"},
+ {n:"PS_Storm_V01",c:"Repo",g:"GitHub Repos",d:"PS Storm V01 source.",u:"https://github.com/stormvideo95-dotcom/PS_Storm_V01",p:"GitHub · Private"},
+ {n:"CAR-RACE",c:"Repo",g:"GitHub Repos",d:"Car Race source.",u:"https://github.com/stormvideo95-dotcom/CAR-RACE",p:"GitHub · Private"},
+ {n:"PS_Storm-",c:"Repo",g:"GitHub Repos",d:"PS Storm source.",u:"https://github.com/stormvideo95-dotcom/PS_Storm-",p:"GitHub · Private"},
+ {n:"obsidian-my-mac",c:"Repo",g:"GitHub Repos",d:"Obsidian vault backup.",u:"https://github.com/stormvideo95-dotcom/obsidian-my-mac",p:"GitHub · Private"}
 ];
 
-const GROUPS=["All","AI","Photo & Design","Files","Scan & Network","Productivity","Writing","Organize & Track","Media & Fun","Dev & Utilities","Travel & Learn"];
+const GROUPS=["All","AI","Photo & Design","Files","Scan & Network","Productivity","Writing","Organize & Track","Media & Fun","Dev & Utilities","Travel & Learn","GitHub Repos"];
 const TILES=[{b:"#6ff0dd",t:"#141414"},{b:"#ec4b3c",t:"#ffffff"},{b:"#141414",t:"#ffffff"},{b:"#ffd23f",t:"#141414"},{b:"#b69bff",t:"#141414"},{b:"#7bd3f2",t:"#141414"}];
 function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h;}
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
@@ -264,7 +289,7 @@ const dbar=document.getElementById('dbar');
 const dbartitle=document.getElementById('dbartitle');
 document.getElementById('back').onclick=closeDetail;
 
-function gated(u){return !u || /aistudio\.google\.com/.test(u);}
+function gated(u){return !u || /aistudio\.google\.com|github\.com/.test(u);}
 function shotPanel(t,w,h){
   const c=col(t);
   if(gated(t.u)){

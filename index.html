@@ -166,27 +166,38 @@ GROUPS.forEach(g=>{
 const q=document.getElementById('q');
 q.addEventListener('input',()=>{query=q.value.trim().toLowerCase();render();});
 
+function makePh(t){
+  const d=document.createElement('div');
+  d.className='ph';
+  d.style.background='linear-gradient(135deg,'+colorFor(t.n)+',#0d0f14)';
+  d.textContent=(t.n.replace(/[^A-Za-z0-9]/g,'').charAt(0)||'?').toUpperCase();
+  return d;
+}
 function card(t){
   const el=document.createElement(t.u?'a':'div');
   el.className="card";
   if(t.u){el.href=t.u;el.target="_blank";el.rel="noopener";}
-  const initial=t.n.replace(/[^A-Za-z0-9]/g,'').charAt(0).toUpperCase()||"?";
-  const col=colorFor(t.n);
-  const ph='<div class="ph" style="background:linear-gradient(135deg,'+col+',#0d0f14)">'+initial+'</div>';
-  let thumb;
+  const thumb=document.createElement('div');
+  thumb.className='thumb';
   if(t.u && t.u.indexOf('localhost')===-1){
-    thumb='<img loading="lazy" src="'+shot(t.u)+'" alt="" onerror="this.parentNode.innerHTML=\''+ph.replace(/'/g,"\\'")+'\'">';
+    const img=document.createElement('img');
+    img.loading='lazy'; img.alt='';
+    img.onerror=function(){ thumb.innerHTML=''; thumb.appendChild(makePh(t)); };
+    img.src=shot(t.u);
+    thumb.appendChild(img);
   }else{
-    thumb=ph+'<span class="nolink">no live link</span>';
+    thumb.appendChild(makePh(t));
+    if(!t.u){const s=document.createElement('span');s.className='nolink';s.textContent='no live link';thumb.appendChild(s);}
   }
-  el.innerHTML=
-    '<div class="thumb">'+thumb+'</div>'+
-    '<div class="body">'+
-      '<div class="cardtop"><span class="name">'+esc(t.n)+'</span><span class="cat">'+esc(t.c)+'</span></div>'+
-      '<div class="desc">'+esc(t.d)+'</div>'+
-      '<div class="plat">'+esc(t.p)+'</div>'+
-      (t.u?'<span class="open">Open ↗</span>':'<span class="open dim">No link yet</span>')+
-    '</div>';
+  const body=document.createElement('div');
+  body.className='body';
+  body.innerHTML=
+    '<div class="cardtop"><span class="name">'+esc(t.n)+'</span><span class="cat">'+esc(t.c)+'</span></div>'+
+    '<div class="desc">'+esc(t.d)+'</div>'+
+    '<div class="plat">'+esc(t.p)+'</div>'+
+    (t.u?'<span class="open">Open ↗</span>':'<span class="open dim">No link yet</span>');
+  el.appendChild(thumb);
+  el.appendChild(body);
   return el;
 }
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}

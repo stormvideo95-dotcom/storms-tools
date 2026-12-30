@@ -264,14 +264,17 @@ const dbar=document.getElementById('dbar');
 const dbartitle=document.getElementById('dbartitle');
 document.getElementById('back').onclick=closeDetail;
 
-function shotPanel(t,w,h,label){
+function gated(u){return !u || /aistudio\.google\.com/.test(u);}
+function shotPanel(t,w,h){
   const c=col(t);
-  if(!t.u){
-    return '<div class="shot"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="u">'+esc(t.p)+'</span></div>'+
+  if(gated(t.u)){
+    const label = t.u ? host(t.u) : t.p;
+    return '<div class="shot"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="u">'+esc(label)+'</span></div>'+
       '<div class="shotph" style="background:'+c.b+';color:'+c.t+'">'+initial(t)+'</div></div>';
   }
+  const src=shot(t.u,w,h);
   return '<div class="shot"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="u">'+esc(host(t.u))+'</span></div>'+
-    '<img class="shotimg" loading="lazy" alt="" data-init="'+initial(t)+'" data-bg="'+c.b+'" data-fg="'+c.t+'" src="'+shot(t.u,w,h)+'">'+
+    '<img class="shotimg" loading="lazy" alt="" data-init="'+initial(t)+'" data-bg="'+c.b+'" data-fg="'+c.t+'" data-base="'+src+'" data-w="'+w+'" style="background:'+c.b+'" src="'+src+'">'+
     '</div>';
 }
 
@@ -281,7 +284,7 @@ function openDetail(t){
   const open = t.u
     ? '<a class="btnprime" href="'+t.u+'" target="_blank" rel="noopener">OPEN ↗</a>'
     : '<span class="btnprime off">NO LINK YET</span>';
-  const shots = t.u
+  const shots = !gated(t.u)
     ? shotPanel(t,1000,620)+shotPanel(t,760,620)
     : shotPanel(t);
   dinner.innerHTML =
@@ -303,12 +306,23 @@ function openDetail(t){
     '</div></div>';
   document.getElementById('d2').onclick=closeDetail;
   dinner.querySelectorAll('.shotimg').forEach(img=>{
-    img.onerror=function(){
+    let tries=0;
+    const toPh=function(){
       const d=document.createElement('div');
       d.className='shotph';
       d.style.background=img.dataset.bg; d.style.color=img.dataset.fg;
       d.textContent=img.dataset.init;
       img.replaceWith(d);
+    };
+    img.onerror=toPh;
+    img.onload=function(){
+      // The screenshot service serves a small grey "generating preview" placeholder
+      // until the real shot is ready; keep retrying, then fall back to the tile.
+      const need=parseInt(img.dataset.w,10)||1000;
+      if(img.naturalWidth && img.naturalWidth < need*0.6){
+        if(tries<6){ tries++; setTimeout(function(){ img.src=img.dataset.base+'&cb='+tries; }, 2600); }
+        else { toPh(); }
+      }
     };
   });
   detail.classList.add('show');
